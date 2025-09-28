@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1_M3_002_Le règlement du salaire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bleu-nuit:#0F172A; --bleu-fonce:#111827; --bleu:#3b82f6; --cyan:#06b6d4; --vert:#22c55e; --orange:#f59e0b; --rose:#ec4899; --rouge:#ef4444; --pale:#E2E8F0;
+    }
+    body{font-family:'Inter',sans-serif; background:linear-gradient(180deg,var(--bleu-nuit),#0b1226); color:var(--pale)}
+    .card{background:rgba(17,24,39,.8); border:1px solid #1f2937; border-radius:1.25rem; backdrop-filter: blur(6px); margin-bottom: 1.5rem;}
+    .hdr{cursor:pointer; padding:1.25rem; display:flex; align-items:center; justify-content:space-between; border-radius:1.25rem}
+    .hdr:hover{background:#0f172a}
+    .cnt{max-height:0; overflow:hidden; transition:max-height .5s ease, padding .5s ease; padding:0 1.25rem}
+    .cnt.open{padding-bottom:1.25rem}
+    .icon{transition:transform .3s ease}
+    .icon.open{transform:rotate(180deg)}
+    .box{background:#0b1226; border-left:4px solid var(--bleu); border-radius:.75rem; padding:1.25rem; margin-top:1rem;}
+    .q{background:#0b1226; border:1px solid #334155; border-radius:.75rem; padding:1.25rem; margin:1.5rem 0}
+    .btn{padding:.6rem 1.25rem; color:#0b1226; font-weight:800; border-radius:.75rem; transition: all .2s ease;}
+    .btn:hover{transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+    .ok{display:none; margin-top:.75rem; padding:.75rem 1rem; border-radius:.5rem; font-weight:700}
+    .ok.good{display:block; background-color:#16a34a22; color:#22c55e}
+    .ok.bad{display:block; background-color:#ef444422; color:#ef4444}
+    .tbl{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:.75rem; border:1px solid #1f2937; margin-top: 1rem;}
+    .tbl th,.tbl td{padding:.75rem 1rem; border-bottom:1px solid #1f2937}
+    .tbl tr:last-child td {border-bottom: none;}
+    .tbl th{background:#0b1226; text-align:left; color:#e2e8f0; font-weight: 600;}
+    .hint{font-size:.85rem; color:#94a3b8}
+    .updated-text{color:var(--rouge); font-weight:700; font-style: italic;}
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-6xl mx-auto p-4 md:p-8">
+
+    <header class="text-center mb-10">
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white">B1_M3_002_Le règlement du salaire</h1>
+      <p class="text-slate-400 mt-3 text-lg">Un guide approfondi pour maîtriser les règles et les enjeux du versement de la rémunération.</p>
+    </header>
+
+    <!-- Introduction -->
+    <section class="card">
+      <div class="hdr" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🎯</span><h2 class="text-xl font-semibold text-white">Introduction & Objectifs</h2></div>
+        <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <p class="text-slate-300">Le règlement du salaire est l'obligation principale de l'employeur. Sa bonne exécution est essentielle pour maintenir un climat social serein et se conformer à la loi. Ce guide détaille les règles relatives aux échéances et modalités de versement, la gestion du décalage de paie, ainsi que les contentieux qui peuvent en découler. Vous y trouverez les clés pour sécuriser vos processus et répondre correctement aux demandes des salariés.</p>
+           <div class="box border-l-cyan-400">
+            <h3 class="font-bold text-cyan-300">Objectifs Pédagogiques</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1 mt-2">
+              <li><strong>Maîtriser</strong> les règles de périodicité et les dates de versement du salaire.</li>
+              <li><strong>Distinguer</strong> acompte et avance sur salaire et savoir gérer les demandes.</li>
+              <li><strong>Comprendre et appliquer</strong> les règles complexes du décalage de paie.</li>
+              <li><strong>Connaître</strong> les modalités de versement et les recours en cas de contentieux.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Les échéances de versement -->
+    <section class="card">
+      <div class="hdr" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">1.</span><h2 class="text-xl font-semibold text-cyan-400">Les échéances de versement</h2></div>
+        <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+            <div class="box border-l-cyan-400">
+                <h3 class="font-bold text-cyan-300">A. Les dates de versement</h3>
+                <h4 class="font-semibold text-white mt-3">Un versement généralement mensuel</h4>
+                <p class="mt-2 text-slate-300">L'employeur doit verser le salaire à une périodicité régulière, qui est mensuelle pour la grande majorité des salariés. Bien qu'aucune date fixe ne soit imposée par la loi (sauf accord collectif), le versement doit intervenir chaque mois, à la même période. Le paiement doit être effectué un jour ouvrable, sauf s'il est réalisé par virement.</p>
+                <h4 class="font-semibold text-white mt-3">Cas particuliers (paiement bimensuel)</h4>
+                <p class="mt-2 text-slate-300">Pour certains statuts (saisonniers, intermittents, travailleurs à domicile, intérimaires), le salaire doit être versé au moins deux fois par mois.</p>
+                <h4 class="font-semibold text-white mt-3">Acompte vs. Avance : une distinction cruciale</h4>
+                 <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2 text-sm">
+                    <li><strong>Acompte :</strong> Paiement d'un travail **déjà effectué**. Le salarié peut exiger, à partir du 15 du mois, un acompte correspondant à la moitié de sa rémunération. L'employeur **ne peut pas refuser**.</li>
+                    <li><strong>Avance :</strong> Paiement d'un travail **non encore effectué**. C'est un prêt consenti par l'employeur, qui **peut le refuser**.</li>
+                </ul>
+            </div>
+
+            <div class="box border-l-orange-400">
+                <h3 class="font-bold text-orange-300">B. Le décalage de la paie</h3>
+                <p class="mt-2 text-slate-300">Cette pratique consiste à payer le salaire d'un mois M au cours du mois M+1 (par exemple, le salaire de décembre payé le 5 janvier). Elle a un impact majeur sur le calcul des cotisations.</p>
+                <p class="mt-2 text-slate-300"><span class="updated-text"><strong><em>Règle fondamentale (depuis 2018) : Les taux de cotisations et le plafond de la Sécurité Sociale applicables sont ceux de la période d'emploi, et non ceux de la date de versement. (CODE DE LA SÉCURITÉ SOCIALE — Art. L242-1).</em></strong></span></p>
+                 <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2 text-sm">
+                    <li><strong>Exemple pour le salaire :</strong> Le salaire de décembre N-1, versé en janvier N, est soumis aux taux et au plafond de **décembre N-1**.</li>
+                    <li><strong>Exception pour les primes :</strong> Une prime annuelle (ex: prime 2024) versée en février 2025 sera soumise aux taux et plafond de **février 2025**. C'est la date de versement qui compte pour les éléments non mensuels.</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 2. Les modalités de versement -->
+    <section class="card">
+      <div class="hdr" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">2.</span><h2 class="text-xl font-semibold text-green-400">Les modalités de versement du salaire</h2></div>
+        <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+            <div class="box border-l-green-400">
+                <h3 class="font-bold text-green-300">Modes de paiement autorisés</h3>
+                <p class="mt-2 text-slate-300">Le salaire peut être payé par virement bancaire (le plus courant), par chèque barré, ou en espèces.</p>
+                 <p class="mt-2 text-slate-300"><span class="updated-text"><strong><em>Point de vigilance : Le paiement en espèces n'est possible que si le salarié en fait la demande ET pour un montant net inférieur à 1 500 €. (CODE MONÉTAIRE ET FINANCIER — Art. L112-6).</em></strong></span></p>
+            </div>
+             <div class="box border-l-green-400">
+                <h3 class="font-bold text-green-300">La preuve du paiement</h3>
+                <p class="mt-2 text-slate-300">Attention, le bulletin de paie ne prouve pas le paiement ! En cas de litige, c'est à l'employeur de prouver qu'il a bien versé le salaire. La meilleure preuve est le relevé de virement bancaire. Pour un paiement en espèces, un reçu signé par le salarié est indispensable.</p>
+            </div>
+             <div class="box border-l-orange-400">
+                <h3 class="font-bold text-orange-300">Gestion des trop-perçus</h3>
+                <p class="mt-2 text-slate-300">Si l'employeur verse trop à un salarié par erreur, il peut récupérer les sommes. Il peut opérer une retenue sur les salaires suivants, mais cette retenue est limitée à **10% du salaire net mensuel**. L'action en remboursement se prescrit par **3 ans**.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Les contentieux -->
+    <section class="card">
+      <div class="hdr" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">3.</span><h2 class="text-xl font-semibold text-rose-400">Les contentieux relatifs au paiement</h2></div>
+        <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+            <div class="box border-l-rose-400">
+                <h3 class="font-bold text-rose-300">A. Recours et prescription</h3>
+                <p class="mt-2 text-slate-300">Un salarié non payé peut saisir le Conseil de Prud'hommes. L'action en paiement de salaire se prescrit par **3 ans** à compter du jour où le salarié aurait dû être payé.</p>
+            </div>
+             <div class="box border-l-rose-400">
+                <h3 class="font-bold text-rose-300">B. Les rappels de salaire suite à une décision de justice</h3>
+                <p class="mt-2 text-slate-300">Lorsqu'un employeur est condamné à verser un rappel de salaire, la même règle que pour le décalage de paie s'applique : les cotisations sociales sont calculées avec les **taux et plafonds de la période d'emploi concernée par le rappel**, et non ceux de la date du jugement ou du paiement.</p>
+            </div>
+             <div class="box border-l-rose-400">
+                <h3 class="font-bold text-rose-300">C. Les dommages-intérêts</h3>
+                <p class="mt-2 text-slate-300">Les dommages-intérêts versés en cas de rupture abusive ne sont pas du salaire. Ils bénéficient d'une exonération de cotisations sociales, mais dans une certaine limite.</p>
+                <p class="mt-2 text-slate-300"><span class="updated-text"><strong><em>Règle d'exonération : Les indemnités de rupture (licenciement, rupture conventionnelle...) et les dommages-intérêts sont exonérés de cotisations sociales jusqu'à un montant total de 2 fois le Plafond Annuel de la Sécurité Sociale (PASS). Au-delà, ils sont soumis à cotisations. (Source : BOSS.fr).</em></strong></span></p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="card">
+      <div class="hdr" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🎓</span><h2 class="text-xl font-semibold text-purple-300">Quiz Final d'Évaluation</h2></div>
+        <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="q">
+          <p class="font-semibold">QCM 1/10</p>
+          <p class="mt-2">Un salarié vous demande un acompte le 20 du mois. Quel montant maximum pouvez-vous être obligé de lui verser ?</p>
+          <label class="block mt-2"><input type="radio" name="qz1" value="a"> 100% de son salaire net mensuel.</label>
+          <label class="block mt-1"><input type="radio" name="qz1" value="b"> 50% de son salaire net mensuel.</label>
+          <label class="block mt-1"><input type="radio" name="qz1" value="c"> La part du salaire correspondant au travail déjà effectué.</label>
+          <div id="qz1-fb" class="ok"></div>
+        </div>
+         <div class="q">
+          <p class="font-semibold">QCM 2/10</p>
+          <p class="mt-2">Une entreprise en décalage de paie verse le salaire de décembre 2024 le 10 janvier 2025. Quels taux de cotisations doit-elle appliquer ?</p>
+          <label class="block mt-2"><input type="radio" name="qz2" value="a"> Ceux de décembre 2024.</label>
+          <label class="block mt-1"><input type="radio" name="qz2" value="b"> Ceux de janvier 2025.</label>
+          <label class="block mt-1"><input type="radio" name="qz2" value="c"> Une moyenne des deux.</label>
+          <div id="qz2-fb" class="ok"></div>
+        </div>
+         <div class="q">
+          <p class="font-semibold">QCM 3/10</p>
+          <p class="mt-2">Le paiement du salaire en espèces est possible si...</p>
+          <label class="block mt-2"><input type="radio" name="qz3" value="a"> ...le montant est inférieur à 1500 € et le salarié le demande.</label>
+          <label class="block mt-1"><input type="radio" name="qz3" value="b"> ...l'employeur n'a pas de compte bancaire.</label>
+          <label class="block mt-1"><input type="radio" name="qz3" value="c"> ...le montant est inférieur à 3000 €.</label>
+          <div id="qz3-fb" class="ok"></div>
+        </div>
+        <div class="q">
+          <p class="font-semibold">QCM 4/10</p>
+          <p class="mt-2">Quelle est la durée de prescription pour une action en paiement de salaire ?</p>
+          <label class="block mt-2"><input type="radio" name="qz4" value="a"> 1 an.</label>
+          <label class="block mt-1"><input type="radio" name="qz4" value="b"> 3 ans.</label>
+          <label class="block mt-1"><input type="radio" name="qz4" value="c"> 5 ans.</label>
+          <div id="qz4-fb" class="ok"></div>
+        </div>
+        <div class="q">
+          <p class="font-semibold">Vrai ou Faux 5/10</p>
+           <p class="mt-2">Un employeur peut refuser une demande d'acompte sur salaire.</p>
+           <label class="block mt-2"><input type="radio" name="qz5" value="a"> Vrai</label>
+           <label class="block mt-1"><input type="radio" name="qz5" value="b"> Faux</label>
+           <div id="qz5-fb" class="ok"></div>
+        </div>
+         <div class="q">
+          <p class="font-semibold">Vrai ou Faux 6/10</p>
+           <p class="mt-2">Le bulletin de paie est une preuve suffisante du paiement du salaire.</p>
+           <label class="block mt-2"><input type="radio" name="qz6" value="a"> Vrai</label>
+           <label class="block mt-1"><input type="radio" name="qz6" value="b"> Faux</label>
+           <div id="qz6-fb" class="ok"></div>
+        </div>
+         <div class="q">
+          <p class="font-semibold">Vrai ou Faux 7/10</p>
+           <p class="mt-2">L'employeur peut récupérer un trop-perçu en une seule fois sur le salaire du mois suivant.</p>
+           <label class="block mt-2"><input type="radio" name="qz7" value="a"> Vrai</label>
+           <label class="block mt-1"><input type="radio" name="qz7" value="b"> Faux</label>
+           <div id="qz7-fb" class="ok"></div>
+        </div>
+         <div class="q">
+          <p class="font-semibold">Vrai ou Faux 8/10</p>
+           <p class="mt-2">Les dommages-intérêts pour licenciement abusif ne sont jamais soumis à cotisations sociales.</p>
+           <label class="block mt-2"><input type="radio" name="qz8" value="a"> Vrai</label>
+           <label class="block mt-1"><input type="radio" name="qz8" value="b"> Faux</label>
+           <div id="qz8-fb" class="ok"></div>
+        </div>
+
+        <div class="q">
+          <p class="font-semibold">Mini Cas Pratique 9/10</p>
+          <p class="mt-2">Le 12 du mois, un salarié demande une "avance" de 1000 €. Son salaire net est de 2000 €. Que lui répondez-vous et quelles sont vos obligations/options ?</p>
+          <textarea id="qz9-answer" class="w-full bg-slate-800 border border-slate-600 rounded-md p-2 mt-2" rows="3" placeholder="Distinguez acompte/avance et expliquez votre réponse..."></textarea>
+          <div id="qz9-fb" class="ok"></div>
+        </div>
+
+         <div class="q">
+          <p class="font-semibold">Mini Cas Pratique 10/10</p>
+          <p class="mt-2">Suite à un jugement, vous devez verser en novembre 2025 un rappel de salaire de 500 € concernant des heures supplémentaires de janvier 2025. Le plafond de la SS a changé entre janvier et novembre. Quel plafond utilisez-vous pour calculer les cotisations sur ce rappel ?</p>
+          <textarea id="qz10-answer" class="w-full bg-slate-800 border border-slate-600 rounded-md p-2 mt-2" rows="3" placeholder="Plafond applicable et justification..."></textarea>
+          <div id="qz10-fb" class="ok"></div>
+        </div>
+
+        <button class="btn bg-blue-500" onclick="checkFinalQuiz()">Valider mes 10 réponses</button>
+      </div>
+    </section>
+
+    <!-- Glossaire -->
+    <section class="card">
+      <div class="hdr" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">📚</span><h2 class="text-xl font-semibold text-white">Glossaire des Acronymes</h2></div>
+        <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <p class="text-slate-300">Pour faciliter votre lecture, voici la signification des principaux acronymes utilisés dans ce guide.</p>
+          <div class="box border-l-gray-400">
+             <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2 text-sm">
+                <li><strong>AGIRC-ARRCO :</strong> Régime de retraite complémentaire des salariés du privé.</li>
+                <li><strong>BOSS :</strong> Bulletin Officiel de la Sécurité Sociale</li>
+                <li><strong>CAF :</strong> Caisse d'Allocations Familiales</li>
+                <li><strong>MSA :</strong> Mutualité Sociale Agricole</li>
+                <li><strong>PASS :</strong> Plafond Annuel de la Sécurité Sociale</li>
+                <li><strong>RGPD :</strong> Règlement Général sur la Protection des Données</li>
+                <li><strong>RSA :</strong> Revenu de Solidarité Active</li>
+                <li><strong>URSSAF :</strong> Union de Recouvrement des cotisations de Sécurité Sociale et d'Allocations Familiales</li>
+             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  function toggle(h){
+    const c=h.nextElementSibling; const i=h.querySelector('.icon');
+    const isOpen = c.classList.contains('open');
+    if(!isOpen){ 
+        c.classList.add('open');
+        c.style.maxHeight = c.scrollHeight + 'px';
+        i.classList.add('open'); 
+    } else { 
+        c.style.maxHeight = null; 
+        c.classList.remove('open'); 
+        i.classList.remove('open'); 
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const headers = document.querySelectorAll('.card .hdr');
+    if (headers.length > 0) {
+        toggle(headers[0]);
+    }
+  });
+
+  function feedback(id, msg, isCorrect) {
+      const el = document.getElementById(id);
+      el.innerHTML = msg;
+      el.className = 'ok ' + (isCorrect ? 'good' : 'bad');
+  }
+
+  const quizAnswers = { 
+      qz1: 'c', qz2: 'a', qz3: 'a', qz4: 'b',
+      qz5: 'b', qz6: 'b', qz7: 'b', qz8: 'b'
+  };
+
+  function checkFinalQuiz() {
+      // QCM and Vrai/Faux
+      for (const qName in quizAnswers) {
+          const radios = document.getElementsByName(qName);
+          let selectedValue = null;
+          for (const radio of radios) { if (radio.checked) { selectedValue = radio.value; break; } }
+          const fb = document.getElementById(qName + '-fb');
+          if (selectedValue) {
+              if (selectedValue === quizAnswers[qName]) {
+                  let expl = '👍 Bonne réponse !';
+                  if(qName === 'qz5') expl += ' Faux, l\'acompte pour travail déjà fait est un droit.';
+                  if(qName === 'qz7') expl += ' Faux, la retenue est limitée à 10% du salaire net.';
+                  if(qName === 'qz8') expl += ' Faux, elles peuvent être soumises si le total des indemnités dépasse certains plafonds.';
+                  feedback(fb.id, expl, true);
+              } else {
+                  feedback(fb.id, '👎 Incorrect.', false);
+              }
+          } else {
+              feedback(fb.id, 'Veuillez sélectionner une réponse.', false);
+          }
+      }
+
+      // Cas pratique 9
+      const case9Answer = document.getElementById('qz9-answer').value.toLowerCase();
+      const case9Fb = document.getElementById('qz9-fb');
+      if (case9Answer.includes('acompte') && case9Answer.includes('avance') && (case9Answer.includes('refuser') || case9Answer.includes('option'))) {
+          feedback(case9Fb.id, "👍 Excellent ! Il faut distinguer : le salarié a droit à un acompte pour le travail déjà fait (environ 12/30 de 2000€). Le reste est une avance, que vous pouvez refuser.", true);
+      } else {
+          feedback(case9Fb.id, "👎 Réponse incomplète. Il fallait bien distinguer l'acompte (obligatoire) de l'avance (facultative) et expliquer ce que vous pouvez/devez verser.", false);
+      }
+
+      // Cas pratique 10
+      const case10Answer = document.getElementById('qz10-answer').value.toLowerCase();
+      const case10Fb = document.getElementById('qz10-fb');
+      if (case10Answer.includes('janvier')) {
+          feedback(case10Fb.id, "👍 Parfait ! Il faut utiliser le plafond de la période d'emploi concernée, soit celui de janvier 2025.", true);
+      } else {
+          feedback(case10Fb.id, "👎 Réponse incorrecte. La règle est d'utiliser les taux et plafonds de la période d'emploi, donc ceux de janvier 2025.", false);
+      }
+  }
+</script>
+</body>
+</html>
